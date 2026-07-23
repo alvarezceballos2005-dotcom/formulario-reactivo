@@ -1,0 +1,166 @@
+<h2>Registro de Usuario</h2>
+
+<form [formGroup]="registroForm" (ngSubmit)="registrar()">
+
+  <!-- Nombre -->
+  <div>
+    <label>Nombre completo</label><br>
+    <input type="text" formControlName="nombre">
+
+    <div *ngIf="registroForm.get('nombre')?.invalid && (registroForm.get('nombre')?.touched || registroForm.get('nombre')?.dirty)">
+      <small *ngIf="registroForm.get('nombre')?.errors?.['required']">
+        El nombre es obligatorio.
+      </small>
+
+      <small *ngIf="registroForm.get('nombre')?.errors?.['minlength']">
+        Debe tener mínimo 3 caracteres.
+      </small>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Correo -->
+  <div>
+    <label>Correo electrónico</label><br>
+    <input type="email" formControlName="correo">
+
+    <div *ngIf="registroForm.get('correo')?.invalid && (registroForm.get('correo')?.touched || registroForm.get('correo')?.dirty)">
+      <small *ngIf="registroForm.get('correo')?.errors?.['required']">
+        El correo es obligatorio.
+      </small>
+
+      <small *ngIf="registroForm.get('correo')?.errors?.['email']">
+        Correo inválido.
+      </small>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Usuario -->
+  <div>
+    <label>Nombre de usuario</label><br>
+    <input type="text" formControlName="usuario">
+
+    <div *ngIf="registroForm.get('usuario')?.invalid && (registroForm.get('usuario')?.touched || registroForm.get('usuario')?.dirty)">
+      <small *ngIf="registroForm.get('usuario')?.errors?.['required']">
+        El usuario es obligatorio.
+      </small>
+
+      <small *ngIf="registroForm.get('usuario')?.errors?.['pattern']">
+        Solo letras, números y guion bajo (_).
+      </small>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Contraseña -->
+  <div>
+    <label>Contraseña</label><br>
+
+    <input
+      [type]="mostrarPassword ? 'text' : 'password'"
+      formControlName="password">
+
+    <button type="button" (click)="togglePassword()">
+      {{ mostrarPassword ? 'Ocultar' : 'Mostrar' }}
+    </button>
+
+    <div *ngIf="registroForm.get('password')?.value">
+      <strong>Fortaleza:</strong>
+      <span>{{ fortaleza }}</span>
+    </div>
+
+    <div *ngIf="registroForm.get('password')?.invalid && (registroForm.get('password')?.touched || registroForm.get('password')?.dirty)">
+      <small *ngIf="registroForm.get('password')?.errors?.['required']">
+        La contraseña es obligatoria.
+      </small>
+
+      <small *ngIf="registroForm.get('password')?.errors?.['minlength']">
+        Debe tener mínimo 8 caracteres.
+      </small>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Confirmar contraseña -->
+  <div>
+    <label>Confirmar contraseña</label><br>
+
+    <input
+      [type]="mostrarPassword ? 'text' : 'password'"
+      formControlName="confirmarPassword">
+
+    <div *ngIf="registroForm.get('confirmarPassword')?.invalid && registroForm.get('confirmarPassword')?.touched">
+      <small *ngIf="registroForm.get('confirmarPassword')?.errors?.['required']">
+        Debe confirmar la contraseña.
+      </small>
+    </div>
+
+    <div *ngIf="registroForm.errors?.['passwordMismatch'] && registroForm.get('confirmarPassword')?.touched">
+      <small>Las contraseñas no coinciden.</small>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Edad -->
+  <div>
+    <label>Edad</label><br>
+    <input type="number" formControlName="edad">
+
+    <div *ngIf="registroForm.get('edad')?.invalid && registroForm.get('edad')?.touched">
+      <small *ngIf="registroForm.get('edad')?.errors?.['required']">
+        La edad es obligatoria.
+      </small>
+
+      <small *ngIf="registroForm.get('edad')?.errors?.['min']">
+        Edad mínima: 15 años.
+      </small>
+
+      <small *ngIf="registroForm.get('edad')?.errors?.['max']">
+        Edad máxima: 90 años.
+      </small>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Términos -->
+  <div>
+    <input type="checkbox" formControlName="terminos">
+    <label>Acepto los términos y condiciones</label>
+
+    <div *ngIf="registroForm.get('terminos')?.invalid && registroForm.get('terminos')?.touched">
+      <small>Debe aceptar los términos.</small>
+    </div>
+  </div>
+
+  <br>
+
+  <button type="submit" [disabled]="registroForm.invalid">
+    Registrarse
+  </button>
+
+</form>
+
+<hr>
+
+<div *ngIf="mensajeExito">
+  <h3>{{ mensajeExito }}</h3>
+</div>
+
+<div *ngIf="usuarioRegistrado">
+
+  <h2>Resumen del Registro</h2>
+
+  <p><strong>Nombre:</strong> {{ usuarioRegistrado.nombre }}</p>
+  <p><strong>Correo:</strong> {{ usuarioRegistrado.correo }}</p>
+  <p><strong>Usuario:</strong> {{ usuarioRegistrado.usuario }}</p>
+  <p><strong>Edad:</strong> {{ usuarioRegistrado.edad }}</p>
+  <p><strong>Aceptó términos:</strong> {{ usuarioRegistrado.terminos ? 'Sí' : 'No' }}</p>
+
+</div>

@@ -1,0 +1,60 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+form {
+  width: 420px;
+  margin: 30px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+}
+
+small {
+  color: red;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input.ng-touched.ng-invalid {
+    border: 2px solid red;
+}
+
+input.ng-touched.ng-valid {
+    border: 2px solid green;
+}
+
+small {
+    color: red;
+    font-size: 12px;
+}
+
+button {
+    margin-top: 10px;
+}
+
+h2 {
+    text-align: center;
+}
+
+form {
+    max-width: 450px;
+    margin: auto;
+}
